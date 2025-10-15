@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spinner Example</title>
+<style>
+  .spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    display: none;
+  }
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border: 0.4em solid #007bff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spinner 0.75s linear infinite;
+  }
+  @keyframes spinner {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <button id="checkoutBtn">Checkout</button>
+
+  <div id="spinnerOverlay" class="spinner-overlay" role="status" aria-live="polite" aria-label="Loading">
+    <div class="spinner-border"></div>
+  </div>
+
+  <script>
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const spinnerOverlay = document.getElementById('spinnerOverlay');
+
+    checkoutBtn.addEventListener('click', () => {
+      spinnerOverlay.style.display = 'flex';
+
+      // Simulate checkout/payment processing delay
+      setTimeout(() => {
+        spinnerOverlay.style.display = 'none';
+        alert('Checkout complete!');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
